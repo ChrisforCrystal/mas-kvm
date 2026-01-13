@@ -1,50 +1,45 @@
-# [PROJECT_NAME] Constitution
+<!--
+Sync Impact Report:
+- Version change: 1.0.0 (Initial)
+- Principles defined: Giant's Shoulders, Minimal & Verifiable, Rust Idiomatic & Safe, Documentation Driven
+- Templates Status: ✅ All aligned (plan-template checks against constitution)
+-->
+
+# mas-kvm Constitution
+
 <!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Giant's Shoulders (Dependency-First)
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+Project Goal: "Hand-roll a KVM based on Rust, preferably standing on the shoulders of giants."
+Prioritize using established, high-quality Rust crates (e.g., `kvm-ioctls`, `vmm-sys-util`, `virtio-drivers`, `vm-memory`) over re-implementing low-level primitives. Focus innovation and learning on the VMM orchestration logic, not the low-level glue code already solved by the ecosystem.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### II. Minimal & Verifiable (Iterative)
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+Build incrementally to manage complexity. Start with a minimal "Hello World" VM (Real Mode -> Protected Mode -> Long Mode) before adding complex devices (VirtIO).
+Non-Negotiable: Verify each step (e.g., guest boots, register state is correct, serial output works) before moving to the next feature. Avoid "Big Bang" integration.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### III. Rust Idiomatic & Safe
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+Leverage Rust's safety guarantees. Encapsulate necessary `unsafe` code (KVM ioctls, raw pointers) within safe, ergonomic abstractions. Follow Rust API guidelines and Clippy recommendations.
+Memory safety is a primary feature of this VMM; do not compromise it for shortcuts unless absolutely necessary and documented.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### IV. Documentation Driven
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
-
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+Since this is a learning-oriented project ("hand-roll"), document the _why_ and _how_ of virtualization concepts (KVM API mechanics, VirtIO spec details, paging structures) alongside the code.
+Code comments and architectural docs should explain the "magic" for future reference.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+### Versioning & Compliance
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+- **Compliance**: All Implementation Plans must reference these principles in the "Constitution Check" gate.
+- **Versioning**: Follow Semantic Versioning.
+  - MAJOR: Change in core architectural approach or critical dependencies (e.g., switching from KVM to hypervisor-framework).
+  - MINOR: Adding support for new device classes or guest OS types.
+  - PATCH: Bug fixes and refactoring.
+- **Amendment**: Amendments to this constitution (e.g., adding a "Performance" principle) require a sync with `plan-template.md`.
+
+**Version**: 1.0.0 | **Ratified**: 2026-01-13 | **Last Amended**: 2026-01-13
